@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cisco Packet Tracer Practical Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f0f7 100%);
+            color: #1a1f35;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 102, 204, 0.1);
+            padding: 1rem 2rem;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0066cc;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4a5f7f;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: #0066cc;
+        }
+
+        .nav-scroll {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #0066cc;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #0066cc, #00a8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: #5a6f8f;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: 2px solid #0066cc;
+            border-radius: 8px;
+            background: white;
+            color: #0066cc;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #0066cc;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 102, 204, 0.3);
+        }
+
+        .btn-primary {
+            background: #0066cc;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #004fa3;
+            box-shadow: 0 8px 16px rgba(0, 102, 204, 0.4);
+        }
+
+        /* Topology Animation */
+        .topology-preview {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 102, 204, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .network-canvas {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #f0f5ff 0%, #e6f0ff 100%);
+            border-radius: 8px;
+            position: relative;
+        }
+
+        /* Content Sections */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            scroll-margin-top: 100px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #0066cc;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: #5a6f8f;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 102, 204, 0.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 102, 204, 0.2);
+            border-color: rgba(0, 102, 204, 0.3);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            color: #0066cc;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: #5a6f8f;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .lab-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            border: 1px solid rgba(0, 102, 204, 0.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .lab-section h3 {
+            font-size: 1.8rem;
+            color: #0066cc;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .lab-step {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(0, 102, 204, 0.1);
+        }
+
+        .lab-step:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #0066cc;
+            color: white;
+            border-radius: 50%;
+            line-height: 40px;
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .step-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0066cc;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-content {
+            color: #5a6f8f;
+            line-height: 1.8;
+        }
+
+        .code-block {
+            background: #f8f9fb;
+            border-left: 4px solid #0066cc;
+            padding: 1.5rem;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: #1a1f35;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        .terminal {
+            background: #1a1f35;
+            color: #00ff88;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            margin: 1rem 0;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            overflow-x: auto;
+            line-height: 1.6;
+        }
+
+        .terminal-prompt::before {
+            content: "$ ";
+            color: #00ff88;
+            font-weight: 700;
+        }
+
+        /* Comparison Section */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .comparison-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 102, 204, 0.1);
+        }
+
+        .comparison-box h4 {
+            font-size: 1.3rem;
+            color: #0066cc;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .comparison-box ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .comparison-box li {
+            padding: 0.75rem 0;
+            color: #5a6f8f;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .checkmark {
+            color: #00aa00;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .xmark {
+            color: #ff4444;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Analogy Section */
+        .analogy-box {
+            background: linear-gradient(135deg, #e6f0ff 0%, #f0e6ff 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid #0066cc;
+            margin: 2rem 0;
+        }
+
+        .analogy-title {
+            font-weight: 700;
+            color: #0066cc;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .analogy-text {
+            color: #5a6f8f;
+            line-height: 1.8;
+        }
+
+        /* Interactive Elements */
+        .interactive-demo {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            border: 2px dashed #0066cc;
+            margin: 2rem 0;
+        }
+
+        .interactive-demo h4 {
+            font-size: 1.2rem;
+            color: #0066cc;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            padding: 0.75rem 1rem;
+            border: 1px solid rgba(0, 102, 204, 0.3);
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            color: #1a1f35;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        /* Key Points */
+        .key-points {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            border-left: 4px solid #00aa00;
+            margin: 2rem 0;
+        }
+
+        .key-points-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #004d00;
+            margin-bottom: 1rem;
+        }
+
+        .key-points ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .key-points li {
+            padding: 0.75rem 0;
+            color: #5a6f8f;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .key-points li::before {
+            content: "✓";
+            color: #00aa00;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Common Mistakes */
+        .mistakes-box {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            border-left: 4px solid #ff6600;
+            margin: 2rem 0;
+        }
+
+        .mistakes-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ff6600;
+            margin-bottom: 1rem;
+        }
+
+        .mistakes-box ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .mistakes-box li {
+            padding: 0.75rem 0;
+            color: #5a6f8f;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .mistakes-box li::before {
+            content: "✕";
+            color: #ff6600;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 2px solid rgba(0, 102, 204, 0.1);
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: #5a6f8f;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .tab-btn:hover {
+            color: #0066cc;
+        }
+
+        .tab-btn.active {
+            color: #0066cc;
+            border-bottom-color: #0066cc;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Packet Flow Visualization */
+        .packet-diagram {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 102, 204, 0.1);
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .packet-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .packet-node {
+            background: linear-gradient(135deg, #0066cc, #00a8ff);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .packet-arrow {
+            font-size: 2rem;
+            color: #0066cc;
+            font-weight: 700;
+        }
+
+        /* Certificate */
+        .certificate {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe6e6 100%);
+            border: 2px solid #0066cc;
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            margin: 2rem auto;
+            max-width: 600px;
+            box-shadow: 0 8px 32px rgba(0, 102, 204, 0.2);
+        }
+
+        .certificate-title {
+            font-size: 2rem;
+            color: #0066cc;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .certificate-text {
+            color: #5a6f8f;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background: white;
+            border-top: 1px solid rgba(0, 102, 204, 0.1);
+            padding: 2rem;
+            margin-top: 4rem;
+            text-align: center;
+            color: #5a6f8f;
+        }
+
+        /* Quiz Section */
+        .quiz-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 102, 204, 0.1);
+            margin: 2rem 0;
+        }
+
+        .quiz-question {
+            margin-bottom: 2rem;
+        }
+
+        .quiz-question h4 {
+            color: #0066cc;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border: 1px solid rgba(0, 102, 204, 0.2);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .quiz-option:hover {
+            background: rgba(0, 102, 204, 0.05);
+            border-color: #0066cc;
+        }
+
+        .quiz-option input[type="radio"] {
+            cursor: pointer;
+        }
+
+        .quiz-option label {
+            flex: 1;
+            cursor: pointer;
+            color: #5a6f8f;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .packet-flow {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .packet-arrow {
+                transform: rotate(90deg);
+            }
+
+            .container {
+                padding: 1rem;
+            }
+        }
+
+        /* Simulation Status Indicators */
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+
+        .status-active {
+            background: #00aa00;
+            animation: pulse 2s infinite;
+        }
+
+        .status-inactive {
+            background: #ff6600;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                🌐 Packet Tracer Academy
+            </div>
+            <nav class="nav-scroll">
+                <a href="#home">Home</a>
+                <a href="#introduction">Introduction</a>
+                <a href="#interface">Interface</a>
+                <a href="#modes">Modes</a>
+                <a href="#basics">Basics</a>
+                <a href="#switching">Switching</a>
+                <a href="#routing">Routing</a>
+                <a href="#services">Services</a>
+                <a href="#labs">Labs</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Cisco Packet Tracer Practical Academy</h1>
+            <p>Learn networking visually through real simulations and guided labs. Master switching, routing, and network services step-by-step.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('introduction').scrollIntoView();">Start Learning</button>
+                <button class="btn" onclick="document.getElementById('labs').scrollIntoView();">Explore Labs</button>
+            </div>
+        </div>
+        <div class="topology-preview">
+            <div class="network-canvas" id="topologyCanvas"></div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Section 1: What is Packet Tracer -->
+        <section id="introduction">
+            <div class="section-header">
+                <h2>What is Cisco Packet Tracer?</h2>
+                <p>Understanding network simulation and why it matters</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🖥️</div>
+                    <h3>Network Simulation</h3>
+                    <p>Packet Tracer is Cisco's official network simulator. Design, configure, and test networks without expensive hardware.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📚</div>
+                    <h3>Learn Visually</h3>
+                    <p>See packets flow in real-time. Understand networking concepts through interactive simulations and visual feedback.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎓</div>
+                    <h3>CCNA Ready</h3>
+                    <p>Perfect for preparing for Cisco certifications (CCNA, CCNP). Practice real-world networking scenarios safely.</p>
+                </div>
+            </div>
+
+            <div class="lab-section">
+                <h3>Why Network Simulation Matters</h3>
+                <div class="lab-step">
+                    <div class="step-title">Cost Efficiency</div>
+                    <p style="color: #5a6f8f;">Real network equipment costs thousands of dollars. Packet Tracer simulates the same functionality on your computer.</p>
+                </div>
+                <div class="lab-step">
+                    <div class="step-title">Safe Practice</div>
+                    <p style="color: #5a6f8f;">Mistakes in simulation have no consequences. Break things, learn from them, rebuild them—completely risk-free.</p>
+                </div>
+                <div class="lab-step">
+                    <div class="step-title">Visual Understanding</div>
+                    <p style="color: #5a6f8f;">See exactly how packets move through the network. Understand Layer 2, Layer 3, and application-layer protocols visually.</p>
+                </div>
+                <div class="lab-step">
+                    <div class="step-title">Real-World Preparation</div>
+                    <p style="color: #5a6f8f;">The same concepts you learn in Packet Tracer apply directly to real networks. Gain hands-on experience that employers value.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Packet Tracer Interface -->
+        <section id="interface">
+            <div class="section-header">
+                <h2>Packet Tracer Interface Overview</h2>
+                <p>Learning where everything is and what it does</p>
+            </div>
+
+            <div class="lab-section">
+                <h3>Understanding the Main Workspace</h3>
+                
+                <div class="lab-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Workspace (Center Area)</div>
+                    <p style="color: #5a6f8f;">This is your blank canvas where you build your network. Drag devices here, connect them with cables, and watch them communicate. Everything you create appears in this central area.</p>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Device Selection Panel (Bottom)</div>
+                    <p style="color: #5a6f8f;">All available network devices organized by category:</p>
+                    <div style="background: #f8f9fb; padding: 1.5rem; border-radius: 8px; margin-top: 1rem; color: #5a6f8f;">
+                        <strong>End Devices:</strong> PCs, laptops, IP phones<br>
+                        <strong>Switches:</strong> 2960, 3560, and other switch models<br>
+                        <strong>Routers:</strong> 2911, 1941, ISR series<br>
+                        <strong>Hubs:</strong> Hub-PT (rarely used, educational purpose)<br>
+                        <strong>Servers:</strong> DNS, DHCP, Web, Email servers<br>
+                        <strong>Wireless:</strong> Access points, wireless devices<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Connections Panel (⚡ Icon)</div>
+                    <p style="color: #5a6f8f;">Choose your cable type before connecting devices:</p>
+                    <div style="background: #f8f9fb; padding: 1.5rem; border-radius: 8px; margin-top: 1rem; color: #5a6f8f;">
+                        <strong>Copper Straight-Through:</strong> PC ↔ Switch, Switch ↔ Router<br>
+                        <strong>Copper Crossover:</strong> PC ↔ PC, Switch ↔ Switch, Router ↔ Router<br>
+                        <strong>Fiber Optic:</strong> Long-distance connections<br>
+                        <strong>Console:</strong> Device management connections<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Simulation Panel (Bottom Right)</div>
+                    <p style="color: #5a6f8f;"><strong>Real-Time Mode:</strong> Devices communicate instantly, like real networks.<br>
+                    <strong>Simulation Mode:</strong> Slow down time and see each packet travel. Perfect for learning.</p>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">5</div>
+                    <div class="step-title">Toolbar (Top Area)</div>
+                    <p style="color: #5a6f8f;">File operations, zoom controls, undo/redo, play/pause simulation buttons. Everything you need to manage your workspace.</p>
+                </div>
+            </div>
+
+            <div class="analogy-box">
+                <div class="analogy-title">🎯 Interface Analogy</div>
+                <div class="analogy-text">Think of Packet Tracer like a digital electronics workbench. The workspace is your bench, device panels are your parts bin, cables are your wires, and simulation mode is your oscilloscope—letting you see what's happening inside.</div>
+            </div>
+        </section>
+
+        <!-- Section 3: Real-Time vs Simulation Mode -->
+        <section id="modes">
+            <div class="section-header">
+                <h2>Real-Time vs Simulation Mode</h2>
+                <p>Understanding how to observe network behavior</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-box">
+                    <h4>⚡ Real-Time Mode</h4>
+                    <ul>
+                        <li><span class="checkmark">✓</span> Instant communication</li>
+                        <li><span class="checkmark">✓</span> Devices respond immediately</li>
+                        <li><span class="checkmark">✓</span> Like real networks</li>
+                        <li><span class="checkmark">✓</span> Fast troubleshooting</li>
+                        <li><span class="xmark">✕</span> Can't see packet movement</li>
+                        <li><span class="xmark">✕</span> Hard to understand internals</li>
+                    </ul>
+                </div>
+
+                <div class="comparison-box">
+                    <h4>🔬 Simulation Mode</h4>
+                    <ul>
+                        <li><span class="checkmark">✓</span> See every packet</li>
+                        <li><span class="checkmark">✓</span> Pause and step through</li>
+                        <li><span class="checkmark">✓</span> Understand protocol details</li>
+                        <li><span class="checkmark">✓</span> See ARP, ICMP, DHCP, DNS</li>
+                        <li><span class="xmark">✕</span> Slower execution</li>
+                        <li><span class="xmark">✕</span> Not real-time</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="key-points">
+                <div class="key-points-title">🎯 Golden Rule</div>
+                <ul>
+                    <li>Use <strong>Simulation Mode</strong> when learning concepts</li>
+                    <li>Use <strong>Real-Time Mode</strong> when testing configurations</li>
+                    <li><strong>Always observe</strong> in simulation mode first</li>
+                </ul>
+            </div>
+
+            <div class="analogy-box">
+                <div class="analogy-title">💡 Mode Analogy</div>
+                <div class="analogy-text"><strong>Real-Time Mode:</strong> Watching traffic flow on a busy highway. You see the result but can't see individual cars clearly.<br><br><strong>Simulation Mode:</strong> Stopping time and examining each car individually—what it carries, where it's going, and why.</div>
+            </div>
+        </section>
+
+        <!-- Section 4: Switching & Topology -->
+        <section id="switching">
+            <div class="section-header">
+                <h2>Switching, Hubs & Topologies</h2>
+                <p>Understanding how devices connect and communicate</p>
+            </div>
+
+            <!-- Hub vs Switch -->
+            <div class="lab-section">
+                <h3>Why Switches are Smarter Than Hubs</h3>
+                
+                <div class="analogy-box">
+                    <div class="analogy-title">🏫 Hub Behavior (The Classroom)</div>
+                    <div class="analogy-text">Imagine one student asks a question. The teacher shouts the answer so EVERYONE in the classroom hears it—even if it's not for them. Everyone stops working to listen. That's a hub.</div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">What is a Hub?</div>
+                    <p style="color: #5a6f8f;"><strong>Layer 1 device</strong> (Physical Layer) - Operates on cables and signals only<br>
+                    <strong>No intelligence</strong> - Doesn't understand MAC addresses<br>
+                    <strong>Broadcasts everything</strong> - Any data is sent to ALL ports<br>
+                    <strong>Causes collisions</strong> - Multiple devices interfere with each other</p>
+                </div>
+
+                <div class="analogy-box">
+                    <div class="analogy-title">🏢 Switch Behavior (The Office)</div>
+                    <div class="analogy-text">A secretary has a desk directory. When you call looking for someone, the secretary looks up their desk number and forwards your call directly. No unnecessary noise. That's a switch.</div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">What is a Switch?</div>
+                    <p style="color: #5a6f8f;"><strong>Layer 2 device</strong> (Data Link Layer) - Understands MAC addresses<br>
+                    <strong>Learns MAC addresses</strong> - Builds a MAC address table<br>
+                    <strong>Forwards selectively</strong> - Sends to correct port only<br>
+                    <strong>Reduces collisions</strong> - Each port is a collision domain</p>
+                </div>
+
+                <div class="comparison-grid">
+                    <div class="comparison-box">
+                        <h4>❌ Hub Problems</h4>
+                        <ul>
+                            <li><span class="xmark">✕</span> Unnecessary broadcasts</li>
+                            <li><span class="xmark">✕</span> Collision domain: all ports</li>
+                            <li><span class="xmark">✕</span> No MAC learning</li>
+                            <li><span class="xmark">✕</span> Network slows down fast</li>
+                            <li><span class="xmark">✕</span> Security risk (packet sniffing)</li>
+                        </ul>
+                    </div>
+
+                    <div class="comparison-box">
+                        <h4>✅ Switch Benefits</h4>
+                        <ul>
+                            <li><span class="checkmark">✓</span> Efficient unicast forwarding</li>
+                            <li><span class="checkmark">✓</span> Separate collision domains</li>
+                            <li><span class="checkmark">✓</span> MAC address learning</li>
+                            <li><span class="checkmark">✓</span> Better performance</li>
+                            <li><span class="checkmark">✓</span> Improved security</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAC Learning -->
+            <div class="lab-section">
+                <h3>How Switches Learn MAC Addresses</h3>
+
+                <div class="lab-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Initial Communication (First Ping)</div>
+                    <p style="color: #5a6f8f;"><strong>Problem:</strong> PC1 knows PC2's IP but NOT its MAC address<br>
+                    <strong>Solution:</strong> ARP broadcast (Address Resolution Protocol)<br>
+                    <strong>Message:</strong> "Who has IP 192.168.1.2? Tell me your MAC address!"<br>
+                    <strong>Result:</strong> Switch floods to ALL ports (doesn't know where PC2 is)</p>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Switch Learns MAC Address</div>
+                    <p style="color: #5a6f8f;"><strong>When PC2 replies:</strong> Switch sees source MAC and incoming port<br>
+                    <strong>Switch remembers:</strong> "PC2's MAC is on port Fa0/2"<br>
+                    <strong>Table entry created:</strong> MAC | Port<br>
+                    <strong>This is MAC Learning</strong></p>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Subsequent Communication (Second Ping)</div>
+                    <p style="color: #5a6f8f;"><strong>Now PC1 pings again:</strong> Switch checks its MAC table<br>
+                    <strong>Direct forwarding:</strong> No broadcast needed<br>
+                    <strong>Result:</strong> Packet goes ONLY to PC2 (unicast)<br>
+                    <strong>Efficient communication</strong></p>
+                </div>
+
+                <div class="packet-diagram">
+                    <h4>MAC Learning Flow</h4>
+                    <div class="packet-flow">
+                        <div class="packet-node">PC1</div>
+                        <div class="packet-arrow">→</div>
+                        <div class="packet-node">ARP</div>
+                        <div class="packet-arrow">→</div>
+                        <div class="packet-node">Switch</div>
+                        <div class="packet-arrow">→</div>
+                        <div class="packet-node">Broadcast</div>
+                    </div>
+                    <div class="packet-flow">
+                        <div class="packet-node">PC2 Reply</div>
+                        <div class="packet-arrow">←</div>
+                        <div class="packet-node">Learns MAC</div>
+                        <div class="packet-arrow">←</div>
+                        <div class="packet-node">Unicast Next</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topologies -->
+            <div class="lab-section">
+                <h3>Network Topologies</h3>
+
+                <div class="lab-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Star Topology (Most Common)</div>
+                    <p style="color: #5a6f8f;"><strong>Design:</strong> All devices connect to central switch<br>
+                    <strong>Real-world use:</strong> Office LANs, college labs, home networks<br>
+                    <strong>Advantages:</strong> Simple, easy to troubleshoot, scalable<br>
+                    <strong>Disadvantages:</strong> Switch failure affects entire network, more cabling</p>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Mesh Topology (High Availability)</div>
+                    <p style="color: #5a6f8f;"><strong>Design:</strong> Every router connected to multiple routers<br>
+                    <strong>Real-world use:</strong> Internet backbone, data centers, WAN<br>
+                    <strong>Advantages:</strong> Fault tolerance, redundancy, automatic rerouting<br>
+                    <strong>Disadvantages:</strong> Expensive, complex configuration, many cables</p>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Linear Topology (Routers Chain)</div>
+                    <p style="color: #5a6f8f;"><strong>Design:</strong> Routers connected in sequence<br>
+                    <strong>Real-world use:</strong> Branch office networks, point-to-point links<br>
+                    <strong>Advantages:</strong> Simple to understand, cost-effective<br>
+                    <strong>Disadvantages:</strong> Single point of failure, no redundancy</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Routing -->
+        <section id="routing">
+            <div class="section-header">
+                <h2>Routing & Inter-Network Communication</h2>
+                <p>Connecting different networks using routers</p>
+            </div>
+
+            <!-- Router Basics -->
+            <div class="lab-section">
+                <h3>What is a Router?</h3>
+
+                <div class="analogy-box">
+                    <div class="analogy-title">🛣️ Router Analogy</div>
+                    <div class="analogy-text"><strong>Switch:</strong> Delivers packages inside one neighborhood (same subnet)<br><strong>Router:</strong> Traffic junction connecting different cities (different networks)<br>
+                    <br>Switches work inside a network. Routers connect networks together.</div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Layer 3 Device (Network Layer)</div>
+                    <p style="color: #5a6f8f;"><strong>Understands:</strong> IP addresses, networks, subnets<br>
+                    <strong>Makes decisions:</strong> Where should this packet go?<br>
+                    <strong>Uses:</strong> Routing table to forward packets<br>
+                    <strong>Separates:</strong> Networks into different broadcast domains</p>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Why Switch Alone Cannot Connect Networks</div>
+                    <p style="color: #5a6f8f;"><strong>Switch limitations:</strong><br>
+                    • Works with MAC addresses only (Layer 2)<br>
+                    • Doesn't understand IP networks<br>
+                    • Cannot forward between different subnets<br>
+                    • No concept of "network boundaries"</p>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Router Interfaces</div>
+                    <p style="color: #5a6f8f;">Every router interface needs:<br>
+                    <strong>IP Address</strong> (unique for that network)<br>
+                    <strong>Subnet Mask</strong> (defines network range)<br>
+                    <strong>no shutdown</strong> (interface must be enabled)</p>
+                </div>
+            </div>
+
+            <!-- Static Routing -->
+            <div class="lab-section">
+                <h3>Static Routing (Manual Route Configuration)</h3>
+
+                <div class="lab-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">What is Static Routing?</div>
+                    <p style="color: #5a6f8f;"><strong>Manual routing:</strong> Admin tells router exactly where to send packets<br>
+                    <strong>No learning:</strong> Router doesn't learn automatically<br>
+                    <strong>Configuration:</strong> Uses "ip route" command<br>
+                    <strong>Use case:</strong> Small networks, simple topologies</p>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Basic Static Route Syntax</div>
+                    <div class="code-block">ip route DESTINATION_NETWORK SUBNET_MASK NEXT_HOP_IP</div>
+                    <p style="color: #5a6f8f; margin-top: 1rem;"><strong>Example:</strong> ip route 192.168.2.0 255.255.255.0 10.0.0.2<br>
+                    <strong>Meaning:</strong> "To reach network 192.168.2.0, send packets to router 10.0.0.2"</p>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Routing Table Check</div>
+                    <div class="code-block">show ip route</div>
+                    <p style="color: #5a6f8f; margin-top: 1rem;"><strong>C:</strong> Connected network (router has direct interface)<br>
+                    <strong>S:</strong> Static route (manually configured)<br>
+                    <strong>Via:</strong> Next hop IP address</p>
+                </div>
+
+                <div class="mistakes-box">
+                    <div class="mistakes-title">Common Static Routing Mistakes</div>
+                    <ul>
+                        <li>Forgetting return route on other routers</li>
+                        <li>Wrong subnet mask in route command</li>
+                        <li>Wrong next-hop IP address</li>
+                        <li>Not enabling interface with "no shutdown"</li>
+                        <li>Thinking one-way routing works (must be bidirectional)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Dynamic Routing -->
+            <div class="lab-section">
+                <h3>Dynamic Routing (RIP - Route Information Protocol)</h3>
+
+                <div class="lab-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">What is Dynamic Routing?</div>
+                    <p style="color: #5a6f8f;"><strong>Automatic learning:</strong> Routers learn networks from each other<br>
+                    <strong>Periodic updates:</strong> Routers exchange routing information<br>
+                    <strong>Scalable:</strong> Works better as network grows<br>
+                    <strong>Self-healing:</strong> Adapts when links fail</p>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">RIP Configuration</div>
+                    <div class="code-block">router rip<br>version 2<br>network 192.168.1.0<br>network 10.0.0.0</div>
+                    <p style="color: #5a6f8f; margin-top: 1rem;"><strong>Explanation:</strong><br>
+                    Enable RIP routing process<br>
+                    Use RIPv2 (better than v1)<br>
+                    Advertise connected networks<br>
+                    RIP automatically learns remote networks</p>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">How RIP Works (DSGN Concept)</div>
+                    <p style="color: #5a6f8f;"><strong>Hop Count Metric:</strong> Each router = 1 hop<br>
+                    <strong>Distance Vector:</strong> Routers tell neighbors what they know<br>
+                    <strong>Update Interval:</strong> Every 30 seconds<br>
+                    <strong>Max Hops:</strong> 15 (16 means unreachable)</p>
+                </div>
+
+                <div class="comparison-grid">
+                    <div class="comparison-box">
+                        <h4>❌ Static Routing</h4>
+                        <ul>
+                            <li><span class="xmark">✕</span> Manual configuration</li>
+                            <li><span class="xmark">✕</span> Doesn't scale</li>
+                            <li><span class="xmark">✕</span> No auto-recovery</li>
+                            <li><span class="xmark">✕</span> Error-prone</li>
+                            <li><span class="checkmark">✓</span> Simple for small networks</li>
+                        </ul>
+                    </div>
+
+                    <div class="comparison-box">
+                        <h4>✅ Dynamic Routing (RIP)</h4>
+                        <ul>
+                            <li><span class="checkmark">✓</span> Automatic learning</li>
+                            <li><span class="checkmark">✓</span> Better scalability</li>
+                            <li><span class="checkmark">✓</span> Self-healing</li>
+                            <li><span class="checkmark">✓</span> Less admin overhead</li>
+                            <li><span class="xmark">✕</span> Slower convergence</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CLI Configuration -->
+            <div class="lab-section">
+                <h3>Router CLI Configuration Essentials</h3>
+
+                <div class="lab-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Basic Commands</div>
+                    <div class="code-block">enable                           # Enter privileged mode<br>configure terminal                # Enter configuration mode<br>interface gigabitEthernet0/0     # Select interface<br>ip address 192.168.1.1 255.255.255.0  # Assign IP<br>no shutdown                       # Enable interface<br>exit                             # Go back<br>end                              # Exit config mode</div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Verify Configuration</div>
+                    <div class="code-block">show ip interface brief          # Check all interfaces<br>show ip route                    # Display routing table<br>show running-config              # View current settings</div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Router Interfaces</div>
+                    <p style="color: #5a6f8f;"><strong>FastEthernet (Fa):</strong> 100 Mbps connections<br>
+                    <strong>GigabitEthernet (Gi or G):</strong> 1000 Mbps connections<br>
+                    <strong>Serial (S):</strong> WAN connections<br>
+                    <strong>Each router needs IP on each interface connected to different networks</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Services (DHCP, DNS, Web) -->
+        <section id="services">
+            <div class="section-header">
+                <h2>Network Services & Application Layer</h2>
+                <p>Understanding DHCP, DNS, and Web servers</p>
+            </div>
+
+            <!-- DHCP -->
+            <div class="lab-section">
+                <h3>DHCP - Automatic IP Assignment</h3>
+
+                <div class="analogy-box">
+                    <div class="analogy-title">🏨 DHCP Analogy</div>
+                    <div class="analogy-text">Like checking into a hotel: You arrive without a room number. The receptionist (DHCP server) gives you a room, key, and hotel services. When you leave, the room is given to the next guest.</div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">What Does DHCP Do?</div>
+                    <p style="color: #5a6f8f;"><strong>Automatically assigns:</strong> IP address<br>
+                    <strong>Assigns:</strong> Subnet mask<br>
+                    <strong>Assigns:</strong> Default gateway<br>
+                    <strong>Assigns:</strong> DNS server address<br>
+                    <strong>Leases IP for:</strong> Specific time period</p>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">DORA Process (4-Step Handshake)</div>
+                    <div class="packet-diagram">
+                        <div class="packet-flow">
+                            <div class="packet-node">1. Discover</div>
+                            <div class="packet-arrow">→</div>
+                            <div class="packet-node">Broadcast</div>
+                        </div>
+                        <div class="packet-flow">
+                            <div class="packet-node">2. Offer</div>
+                            <div class="packet-arrow">←</div>
+                            <div class="packet-node">Server Reply</div>
+                        </div>
+                        <div class="packet-flow">
+                            <div class="packet-node">3. Request</div>
+                            <div class="packet-arrow">→</div>
+                            <div class="packet-node">Accept IP</div>
+                        </div>
+                        <div class="packet-flow">
+                            <div class="packet-node">4. Acknowledge</div>
+                            <div class="packet-arrow">←</div>
+                            <div class="packet-node">IP Confirmed</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Why DHCP Uses Broadcast</div>
+                    <p style="color: #5a6f8f;"><strong>Problem:</strong> Client doesn't know server IP yet<br>
+                    <strong>Solution:</strong> Send broadcast to find any DHCP server<br>
+                    <strong>Broadcast address:</strong> 255.255.255.255<br>
+                    <strong>Result:</strong> All devices receive, but only DHCP servers respond</p>
+                </div>
+
+                <div class="key-points">
+                    <div class="key-points-title">🔐 Security Note</div>
+                    <ul>
+                        <li><strong>Rogue DHCP:</strong> Attacker runs fake DHCP server</li>
+                        <li><strong>Result:</strong> Victims get attacker's gateway IP</li>
+                        <li><strong>Attack type:</strong> Man-in-the-Middle (MITM)</li>
+                        <li><strong>Defense:</strong> DHCP snooping, port security</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- DNS -->
+            <div class="lab-section">
+                <h3>DNS - Domain Name System</h3>
+
+                <div class="analogy-box">
+                    <div class="analogy-title">📖 DNS Analogy</div>
+                    <div class="analogy-text">Internet phonebook. You know the name (google.com) but need the number (192.168.1.10). DNS looks it up and tells you.</div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">What Does DNS Do?</div>
+                    <p style="color: #5a6f8f;"><strong>Converts:</strong> Domain names → IP addresses<br>
+                    <strong>Example:</strong> www.google.com → 142.250.185.46<br>
+                    <strong>Queries:</strong> DNS servers for information<br>
+                    <strong>Returns:</strong> Requested IP address</p>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">DNS Resolution Process</div>
+                    <div class="packet-diagram">
+                        <div class="packet-flow">
+                            <div class="packet-node">Client</div>
+                            <div class="packet-arrow">→</div>
+                            <div class="packet-node">DNS Query</div>
+                            <div class="packet-arrow">→</div>
+                            <div class="packet-node">DNS Server</div>
+                        </div>
+                        <div class="packet-flow">
+                            <div class="packet-node">Client</div>
+                            <div class="packet-arrow">←</div>
+                            <div class="packet-node">DNS Response</div>
+                            <div class="packet-arrow">←</div>
+                            <div class="packet-node">IP Address</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="key-points">
+                    <div class="key-points-title">🔐 DNS Security Issues</div>
+                    <ul>
+                        <li><strong>DNS Spoofing:</strong> Fake DNS response</li>
+                        <li><strong>Attacker's trick:</strong> Reply before real server</li>
+                        <li><strong>Result:</strong> Victim visits attacker's website</li>
+                        <li><strong>Example:</strong> Phishing attacks</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Web Server -->
+            <div class="lab-section">
+                <h3>Web Server - HTTP Communication</h3>
+
+                <div class="lab-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">What is HTTP?</div>
+                    <p style="color: #5a6f8f;"><strong>Protocol:</strong> HyperText Transfer Protocol<br>
+                    <strong>Purpose:</strong> Transfer web pages<br>
+                    <strong>Port:</strong> 80 (default)<br>
+                    <strong>Method:</strong> GET request, server response<br>
+                    <strong>Data:</strong> Plain text (HTML, CSS, JavaScript)</p>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">HTTP Communication Flow</div>
+                    <div class="packet-diagram">
+                        <div class="packet-flow">
+                            <div class="packet-node">Browser</div>
+                            <div class="packet-arrow">→</div>
+                            <div class="packet-node">TCP 3-Way</div>
+                            <div class="packet-arrow">→</div>
+                            <div class="packet-node">Server</div>
+                        </div>
+                        <div class="packet-flow">
+                            <div class="packet-node">GET Request</div>
+                            <div class="packet-arrow">→</div>
+                            <div class="packet-node">HTML Response</div>
+                            <div class="packet-arrow">←</div>
+                            <div class="packet-node">Webpage</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="key-points">
+                    <div class="key-points-title">💡 Key Insight</div>
+                    <ul>
+                        <li><strong>A website is just data</strong> travelling through the network</li>
+                        <li>Your browser sends: "Give me index.html"</li>
+                        <li>Server sends: HTML text and images</li>
+                        <li><strong>HTTP is unencrypted</strong> — data is visible in transit</li>
+                        <li><strong>HTTPS = HTTP + Encryption</strong> (secure)</li>
+                    </ul>
+                </div>
+
+                <div class="key-points">
+                    <div class="key-points-title">🔐 HTTP vs HTTPS</div>
+                    <ul>
+                        <li><strong>HTTP (Port 80):</strong> Unencrypted, data visible to attackers</li>
+                        <li><strong>HTTPS (Port 443):</strong> Encrypted with SSL/TLS</li>
+                        <li>Passwords, credit cards → always use HTTPS</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Complete Flow -->
+            <div class="lab-section">
+                <h3>Complete Internet Journey: DHCP → DNS → WEB</h3>
+
+                <div class="analogy-box">
+                    <div class="analogy-title">🚀 The Three-Stage Journey</div>
+                    <div class="analogy-text"><strong>Stage 1 - DHCP:</strong> "Who am I?" (Device gets identity)<br>
+                    <strong>Stage 2 - DNS:</strong> "Where should I go?" (Domain → IP)<br>
+                    <strong>Stage 3 - HTTP:</strong> "What do I get?" (Browser ↔ Server)<br>
+                    <br>Without Stage 1: No IP, can't communicate.<br>
+                    Without Stage 2: Don't know server's IP.<br>
+                    Without Stage 3: Can't get website content.</div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Step-by-Step Process</div>
+                    <div class="packet-diagram">
+                        <p style="color: #5a6f8f; text-align: center; margin-bottom: 1rem;">
+                            <strong>Laptop Connects to Network</strong>
+                        </p>
+                        <div class="packet-flow">
+                            <div class="packet-node">1. DHCP<br>Discover</div>
+                            <div class="packet-arrow">→</div>
+                            <div class="packet-node">Get IP<br>Gateway<br>DNS</div>
+                        </div>
+                        <p style="color: #5a6f8f; text-align: center; margin: 1rem 0;">
+                            <strong>User Types: google.com</strong>
+                        </p>
+                        <div class="packet-flow">
+                            <div class="packet-node">2. DNS<br>Query</div>
+                            <div class="packet-arrow">→</div>
+                            <div class="packet-node">Get IP for<br>google.com<br>e.g., 142.250.185.46</div>
+                        </div>
+                        <p style="color: #5a6f8f; text-align: center; margin: 1rem 0;">
+                            <strong>Browser Opens Website</strong>
+                        </p>
+                        <div class="packet-flow">
+                            <div class="packet-node">3. HTTP<br>GET</div>
+                            <div class="packet-arrow">→</div>
+                            <div class="packet-node">Server Responds<br>HTML + CSS +<br>Images</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="key-points">
+                    <div class="key-points-title">🎯 Why All Three Matter</div>
+                    <ul>
+                        <li><strong>DHCP failure:</strong> Device can't get IP → No network</li>
+                        <li><strong>DNS failure:</strong> Can't find server → Page won't load</li>
+                        <li><strong>HTTP failure:</strong> Server unreachable → Connection refused</li>
+                        <li><strong>All three working:</strong> Seamless internet experience</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Practical Labs -->
+        <section id="labs">
+            <div class="section-header">
+                <h2>Practical Networking Labs</h2>
+                <p>Hands-on exercises to master networking concepts</p>
+            </div>
+
+            <!-- Lab 1: PC-to-PC -->
+            <div class="lab-section">
+                <h3>Lab 1: Direct PC-to-PC Communication</h3>
+                <p style="color: #5a6f8f; margin-bottom: 1.5rem;"><strong>Objective:</strong> Connect two PCs and test communication using ping.</p>
+
+                <div class="lab-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Setup: Add Devices</div>
+                    <div class="step-content">
+                        • Go to End Devices → PC → Drag PC0 to workspace<br>
+                        • Drag PC1 to workspace<br>
+                        ✓ You should have 2 PCs<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Cable Selection: Crossover</div>
+                    <div class="step-content">
+                        • Click Connections (⚡ icon)<br>
+                        • Select "Copper Crossover" (for PC-to-PC)<br>
+                        • Click PC0 FastEthernet0 → PC1 FastEthernet0<br>
+                        ✓ Link should turn green<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Assign IP Addresses (Same Subnet)</div>
+                    <div class="step-content">
+                        <strong>PC0:</strong><br>
+                        • Desktop → IP Configuration<br>
+                        • IP: 192.168.1.1<br>
+                        • Subnet: 255.255.255.0<br>
+                        <br>
+                        <strong>PC1:</strong><br>
+                        • IP: 192.168.1.2<br>
+                        • Subnet: 255.255.255.0<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Test Connectivity: Ping</div>
+                    <div class="step-content">
+                        <strong>PC0:</strong><br>
+                        • Desktop → Command Prompt<br>
+                        • Type: ping 192.168.1.2<br>
+                        <br>
+                        <strong>Expected Result:</strong><br>
+                        "Reply from 192.168.1.2" ✓<br>
+                        "Bytes=32 time<1ms TTL=128" ✓<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">5</div>
+                    <div class="step-title">Observe in Simulation Mode</div>
+                    <div class="step-content">
+                        • Switch to Simulation Mode<br>
+                        • Clear events<br>
+                        • Ping again from PC0<br>
+                        • Watch ICMP packets travel:<br>
+                        &nbsp;&nbsp;→ Green arrow = Request<br>
+                        &nbsp;&nbsp;← Blue arrow = Reply<br>
+                    </div>
+                </div>
+
+                <div class="key-points">
+                    <div class="key-points-title">✅ Lab Success Indicators</div>
+                    <ul>
+                        <li>Link is green on both PCs</li>
+                        <li>Ping gets replies from destination</li>
+                        <li>Simulation shows packet movement</li>
+                        <li>No errors in communication</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Lab 2: Switch Network -->
+            <div class="lab-section">
+                <h3>Lab 2: Star Topology with Switch</h3>
+                <p style="color: #5a6f8f; margin-bottom: 1.5rem;"><strong>Objective:</strong> Build a star topology with 1 switch and 4 PCs. Observe MAC learning and unicast forwarding.</p>
+
+                <div class="lab-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Setup: Add Devices</div>
+                    <div class="step-content">
+                        • End Devices → 4 PCs (PC0, PC1, PC2, PC3)<br>
+                        • Network Devices → Switches → 2960 Switch<br>
+                        ✓ Total: 1 Switch, 4 PCs<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Connections: Straight-Through Cable</div>
+                    <div class="step-content">
+                        • Connections → Copper Straight-Through<br>
+                        • Connect each PC to switch:<br>
+                        &nbsp;&nbsp;PC0 → Switch Fa0/1<br>
+                        &nbsp;&nbsp;PC1 → Switch Fa0/2<br>
+                        &nbsp;&nbsp;PC2 → Switch Fa0/3<br>
+                        &nbsp;&nbsp;PC3 → Switch Fa0/4<br>
+                        ✓ All links green<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">IP Assignment (Same Subnet)</div>
+                    <div class="step-content">
+                        <strong>All PCs in 192.168.1.0/24 network:</strong><br>
+                        • PC0: 192.168.1.1<br>
+                        • PC1: 192.168.1.2<br>
+                        • PC2: 192.168.1.3<br>
+                        • PC3: 192.168.1.4<br>
+                        • Subnet: 255.255.255.0<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">4</div>
+                    <div class="step-title">First Ping (Observe ARP Broadcast)</div>
+                    <div class="step-content">
+                        <strong>Simulation Mode:</strong><br>
+                        • Clear events<br>
+                        • PC0 → Command Prompt: ping 192.168.1.2<br>
+                        <br>
+                        <strong>Watch packet:</strong><br>
+                        • ARP broadcast to all ports<br>
+                        • PC1 replies with MAC<br>
+                        • Switch learns: PC1 MAC = Fa0/2<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">5</div>
+                    <div class="step-title">Second Ping (Observe Unicast)</div>
+                    <div class="step-content">
+                        <strong>Clear events again</strong><br>
+                        • Ping PC0 → 192.168.1.2<br>
+                        <br>
+                        <strong>Difference:</strong><br>
+                        • No broadcast<br>
+                        • Packet goes directly to PC1 only<br>
+                        • Switch uses MAC table<br>
+                    </div>
+                </div>
+
+                <div class="key-points">
+                    <div class="key-points-title">✅ Critical Observations</div>
+                    <ul>
+                        <li>First ping: Broadcast ARP (switch doesn't know MAC yet)</li>
+                        <li>Second ping: Unicast only (switch learned MAC)</li>
+                        <li>PC2, PC3 don't receive unicast traffic</li>
+                        <li>Switch is more efficient than hub</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Lab 3: Two Networks with Router -->
+            <div class="lab-section">
+                <h3>Lab 3: Two Networks Connected by Router</h3>
+                <p style="color: #5a6f8f; margin-bottom: 1.5rem;"><strong>Objective:</strong> Connect two different networks using a router. Understand default gateway and inter-network routing.</p>
+
+                <div class="lab-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Topology Design</div>
+                    <div class="step-content">
+                        PC0 — Switch0 — Router — Switch1 — PC1<br>
+                        <br>
+                        <strong>Networks:</strong><br>
+                        • Network 1: 192.168.1.0/24<br>
+                        • Network 2: 192.168.2.0/24<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Device Placement</div>
+                    <div class="step-content">
+                        • 2 PCs<br>
+                        • 2 Switches (2960)<br>
+                        • 1 Router (2911 or 1941)<br>
+                        Place them in workspace<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Cable Connections</div>
+                    <div class="step-content">
+                        <strong>PC0 → Switch0:</strong> Straight-through<br>
+                        <strong>Switch0 → Router:</strong> Straight-through (Fa0/24 to Gi0/0)<br>
+                        <strong>Router → Switch1:</strong> Straight-through (Gi0/1 to Fa0/24)<br>
+                        <strong>Switch1 → PC1:</strong> Straight-through<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">4</div>
+                    <div class="step-title">PC Configuration</div>
+                    <div class="step-content">
+                        <strong>PC0:</strong><br>
+                        • IP: 192.168.1.10<br>
+                        • Subnet: 255.255.255.0<br>
+                        • Gateway: 192.168.1.1 ← Router interface<br>
+                        <br>
+                        <strong>PC1:</strong><br>
+                        • IP: 192.168.2.10<br>
+                        • Subnet: 255.255.255.0<br>
+                        • Gateway: 192.168.2.1 ← Router interface<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">5</div>
+                    <div class="step-title">Router Configuration (CLI)</div>
+                    <div class="code-block">enable<br>configure terminal<br><br># Network 1 interface<br>interface gigabitEthernet0/0<br>ip address 192.168.1.1 255.255.255.0<br>no shutdown<br>exit<br><br># Network 2 interface<br>interface gigabitEthernet0/1<br>ip address 192.168.2.1 255.255.255.0<br>no shutdown<br>exit<br>end</div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">6</div>
+                    <div class="step-title">Verify Router Configuration</div>
+                    <div class="code-block">show ip interface brief</div>
+                    <p style="color: #5a6f8f; margin-top: 1rem;"><strong>Expected Output:</strong><br>
+                    Gi0/0 — 192.168.1.1 — up/up<br>
+                    Gi0/1 — 192.168.2.1 — up/up</p>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">7</div>
+                    <div class="step-title">Test Cross-Network Ping</div>
+                    <div class="step-content">
+                        <strong>PC0:</strong><br>
+                        • Command Prompt: ping 192.168.2.10<br>
+                        <br>
+                        <strong>Expected:</strong> Reply successful ✓<br>
+                        <br>
+                        <strong>Why it works:</strong><br>
+                        • PC0 knows dest is different network<br>
+                        • Sends to gateway (192.168.1.1)<br>
+                        • Router forwards to Network 2<br>
+                        • PC1 receives and replies<br>
+                    </div>
+                </div>
+
+                <div class="key-points">
+                    <div class="key-points-title">✅ Key Concepts Demonstrated</div>
+                    <ul>
+                        <li>Router has different IP on each network</li>
+                        <li>Default gateway is essential for cross-network</li>
+                        <li>Switch cannot forward between networks</li>
+                        <li>Router makes forwarding decisions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Lab 4: Static Routing -->
+            <div class="lab-section">
+                <h3>Lab 4: Static Routing with 3 Routers</h3>
+                <p style="color: #5a6f8f; margin-bottom: 1.5rem;"><strong>Objective:</strong> Manually configure routes on 3 routers to enable communication between distant networks.</p>
+
+                <div class="lab-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Topology: Router Chain</div>
+                    <div class="step-content">
+                        PC1 — Switch — R1 — R2 — R3 — Switch — PC2<br>
+                        <br>
+                        <strong>Networks:</strong><br>
+                        • PC1 Network: 192.168.1.0/24<br>
+                        • R1-R2 Link: 10.0.12.0/30<br>
+                        • R2-R3 Link: 10.0.23.0/30<br>
+                        • PC2 Network: 192.168.3.0/24<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">IP Addressing</div>
+                    <div class="step-content">
+                        <strong>R1:</strong><br>
+                        • Gi0/0: 192.168.1.1 /24<br>
+                        • Gi0/1: 10.0.12.1 /30<br>
+                        <br>
+                        <strong>R2:</strong><br>
+                        • Gi0/0: 10.0.12.2 /30<br>
+                        • Gi0/1: 10.0.23.1 /30<br>
+                        <br>
+                        <strong>R3:</strong><br>
+                        • Gi0/0: 10.0.23.2 /30<br>
+                        • Gi0/1: 192.168.3.1 /24<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Test Before Routing (Should Fail)</div>
+                    <div class="step-content">
+                        • PC1 → ping 192.168.3.10<br>
+                        ❌ FAILS (as expected)<br>
+                        <br>
+                        <strong>Why:</strong> Routers only know directly connected networks<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Add Static Routes</div>
+                    <div class="code-block"># On R1<br>ip route 192.168.3.0 255.255.255.0 10.0.12.2<br><br># On R2<br>ip route 192.168.1.0 255.255.255.0 10.0.12.1<br>ip route 192.168.3.0 255.255.255.0 10.0.23.2<br><br># On R3<br>ip route 192.168.1.0 255.255.255.0 10.0.23.1</div>
+                    <p style="color: #5a6f8f; margin-top: 1rem;"><strong>Translation:</strong><br>
+                    "To reach network X, send to next-hop Y"</p>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">5</div>
+                    <div class="step-title">Verify Routes</div>
+                    <div class="code-block">show ip route</div>
+                    <p style="color: #5a6f8f; margin-top: 1rem;"><strong>Look for:</strong><br>
+                    S (Static) → Destination → Next Hop</p>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">6</div>
+                    <div class="step-title">Test Again (Should Work)</div>
+                    <div class="step-content">
+                        • PC1 → ping 192.168.3.10<br>
+                        ✅ SUCCEEDS<br>
+                        <br>
+                        <strong>In Simulation Mode:</strong><br>
+                        • Watch packet travel: R1 → R2 → R3<br>
+                        • Each router checks routing table<br>
+                        • Each router forwards to next hop<br>
+                    </div>
+                </div>
+
+                <div class="mistakes-box">
+                    <div class="mistakes-title">Common Errors</div>
+                    <ul>
+                        <li>Forgetting return route (breaks one-way communication)</li>
+                        <li>Wrong subnet mask in route command</li>
+                        <li>Wrong next-hop IP address</li>
+                        <li>Interfaces not enabled (no shutdown missing)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Lab 5: Dynamic Routing RIP -->
+            <div class="lab-section">
+                <h3>Lab 5: Dynamic Routing with RIP</h3>
+                <p style="color: #5a6f8f; margin-bottom: 1.5rem;"><strong>Objective:</strong> Configure RIP on 3 routers and observe automatic route learning.</p>
+
+                <div class="lab-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Topology: Same as Static Lab</div>
+                    <div class="step-content">
+                        PC1 — Switch — R1 — R2 — R3 — Switch — PC2<br>
+                        <br>
+                        <strong>Same IP addresses</strong><br>
+                        <strong>Same device placement</strong><br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Enable RIP on R1</div>
+                    <div class="code-block">configure terminal<br>router rip<br>version 2<br>network 192.168.1.0<br>network 10.0.12.0<br>exit</div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Enable RIP on R2</div>
+                    <div class="code-block">configure terminal<br>router rip<br>version 2<br>network 10.0.12.0<br>network 10.0.23.0<br>exit</div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Enable RIP on R3</div>
+                    <div class="code-block">configure terminal<br>router rip<br>version 2<br>network 10.0.23.0<br>network 192.168.3.0<br>exit</div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">5</div>
+                    <div class="step-title">Verify Learning</div>
+                    <div class="code-block">show ip route</div>
+                    <p style="color: #5a6f8f; margin-top: 1rem;"><strong>Look for:</strong><br>
+                    R 192.168.3.0 [120/2] via 10.0.12.2<br>
+                    <br>
+                    <strong>Meaning:</strong><br>
+                    R = RIP learned<br>
+                    120 = Administrative Distance<br>
+                    2 = Hop Count (through 2 routers)</p>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">6</div>
+                    <div class="step-title">Test Connectivity</div>
+                    <div class="step-content">
+                        • PC1 → ping 192.168.3.10<br>
+                        ✅ SUCCESS<br>
+                        <br>
+                        <strong>No static routes configured!</strong><br>
+                        Routers learned automatically<br>
+                    </div>
+                </div>
+
+                <div class="key-points">
+                    <div class="key-points-title">💡 RIP vs Static Routing</div>
+                    <ul>
+                        <li><strong>Static:</strong> Manual, error-prone, doesn't scale</li>
+                        <li><strong>RIP:</strong> Automatic, self-healing, adaptive</li>
+                        <li><strong>RIP learns:</strong> Every 30 seconds</li>
+                        <li><strong>RIP metric:</strong> Hop count (simpler but less optimal)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Lab 6: DHCP + DNS + Web Complete -->
+            <div class="lab-section">
+                <h3>Lab 6: Complete Internet Journey - DHCP, DNS & Web</h3>
+                <p style="color: #5a6f8f; margin-bottom: 1.5rem;"><strong>Objective:</strong> Build a network where client automatically gets IP, resolves domain names, and accesses web server.</p>
+
+                <div class="lab-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Topology</div>
+                    <div class="step-content">
+                        Client Network — Router1 — Internet — Router2 — Server Network<br>
+                        <br>
+                        <strong>Networks:</strong><br>
+                        • Client: 192.168.1.0/24<br>
+                        • Router link: 10.0.0.0/30<br>
+                        • Server: 192.168.3.0/24<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Place Devices</div>
+                    <div class="step-content">
+                        • 1 PC (Client)<br>
+                        • 1 Switch (Client side)<br>
+                        • 2 Routers<br>
+                        • 1 Switch (Server side)<br>
+                        • 1 Server<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Server Configuration (STATIC IP)</div>
+                    <div class="step-content">
+                        <strong>Server Desktop → IP Configuration:</strong><br>
+                        • IP: 192.168.3.10<br>
+                        • Subnet: 255.255.255.0<br>
+                        • Gateway: 192.168.3.1<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Enable Server Services</div>
+                    <div class="step-content">
+                        <strong>Server → Services → DHCP → ON</strong><br>
+                        • Pool: CLIENT_POOL<br>
+                        • Gateway: 192.168.1.1<br>
+                        • DNS: 192.168.3.10<br>
+                        • Start IP: 192.168.1.100<br>
+                        • Subnet: 255.255.255.0<br>
+                        <br>
+                        <strong>Server → Services → DNS → ON</strong><br>
+                        • Add: www.college.com = 192.168.3.10<br>
+                        <br>
+                        <strong>Server → Services → HTTP → ON</strong><br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">5</div>
+                    <div class="step-title">Router Configuration</div>
+                    <div class="code-block"># Router1 (Client side)<br>interface gi0/0<br>ip address 192.168.1.1 255.255.255.0<br>no shutdown<br>interface gi0/1<br>ip address 10.0.0.1 255.255.255.252<br>no shutdown<br>ip helper-address 192.168.3.10<br><br># Router2 (Server side)<br>interface gi0/0<br>ip address 10.0.0.2 255.255.255.252<br>no shutdown<br>interface gi0/1<br>ip address 192.168.3.1 255.255.255.0<br>no shutdown<br><br># Add static routes<br>ip route 192.168.3.0 255.255.255.0 10.0.0.2<br>ip route 192.168.1.0 255.255.255.0 10.0.0.1</div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">6</div>
+                    <div class="step-title">Client Configuration (DHCP)</div>
+                    <div class="step-content">
+                        <strong>PC → Desktop → IP Configuration → DHCP</strong><br>
+                        ✓ Client automatically gets:<br>
+                        • IP address<br>
+                        • Subnet mask<br>
+                        • Default gateway<br>
+                        • DNS server<br>
+                    </div>
+                </div>
+
+                <div class="lab-step">
+                    <div class="step-number">7</div>
+                    <div class="step-title">Access Website</div>
+                    <div class="step-content">
+                        <strong>PC → Desktop → Web Browser</strong><br>
+                        • Type: www.college.com<br>
+                        ✅ Website loads!<br>
+                        <br>
+                        <strong>Behind the scenes:</strong><br>
+                        1. PC got IP via DHCP<br>
+                        2. DNS resolved www.college.com<br>
+                        3. Browser connected to server<br>
+                        4. Server sent HTML page<br>
+                    </div>
+                </div>
+
+                <div class="packet-diagram">
+                    <h4>Complete Flow Visualization</h4>
+                    <div class="packet-flow">
+                        <div class="packet-node">PC Boots</div>
+                        <div class="packet-arrow">→</div>
+                        <div class="packet-node">DHCP Discover</div>
+                        <div class="packet-arrow">→</div>
+                        <div class="packet-node">Gets IP</div>
+                    </div>
+                    <div class="packet-flow">
+                        <div class="packet-node">User Types</div>
+                        <div class="packet-arrow">→</div>
+                        <div class="packet-node">DNS Query</div>
+                        <div class="packet-arrow">→</div>
+                        <div class="packet-node">Get Server IP</div>
+                    </div>
+                    <div class="packet-flow">
+                        <div class="packet-node">Browser Opens</div>
+                        <div class="packet-arrow">→</div>
+                        <div class="packet-node">HTTP GET</div>
+                        <div class="packet-arrow">→</div>
+                        <div class="packet-node">Website!</div>
+                    </div>
+                </div>
+
+                <div class="key-points">
+                    <div class="key-points-title">🎯 Lab Completion Success</div>
+                    <ul>
+                        <li>PC receives DHCP IP automatically</li>
+                        <li>DNS resolves domain to server IP</li>
+                        <li>HTTP server is accessible</li>
+                        <li>Website loads in browser</li>
+                        <li>All three services working together</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Assessment Section -->
+        <section style="margin-bottom: 4rem;">
+            <div class="section-header">
+                <h2>Quick Knowledge Check</h2>
+                <p>Test your understanding with these assessment questions</p>
+            </div>
+
+            <div class="quiz-section">
+                <div class="quiz-question">
+                    <h4>1. What is the main difference between a hub and a switch?</h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option">
+                            <input type="radio" name="q1" value="a"> 
+                            <span>Hub is Layer 2, switch is Layer 1</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="q1" value="b"> 
+                            <span>Switch understands MAC addresses, hub doesn't</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="q1" value="c"> 
+                            <span>Hub is faster than switch</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="q1" value="d"> 
+                            <span>There is no difference</span>
+                        </label>
+                    </div>
+                    <p style="margin-top: 1rem; color: #0066cc; font-weight: 600;">✓ Correct Answer: B</p>
+                </div>
+
+                <div class="quiz-question">
+                    <h4>2. What does DHCP stand for and what does it do?</h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option">
+                            <input type="radio" name="q2" value="a"> 
+                            <span>Assigns IP addresses automatically to devices</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="q2" value="b"> 
+                            <span>Converts domain names to IP addresses</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="q2" value="c"> 
+                            <span>Routes packets between networks</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="q2" value="d"> 
+                            <span>Encrypts network traffic</span>
+                        </label>
+                    </div>
+                    <p style="margin-top: 1rem; color: #0066cc; font-weight: 600;">✓ Correct Answer: A</p>
+                </div>
+
+                <div class="quiz-question">
+                    <h4>3. What cable type should you use for PC-to-PC connection?</h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option">
+                            <input type="radio" name="q3" value="a"> 
+                            <span>Straight-through</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="q3" value="b"> 
+                            <span>Crossover</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="q3" value="c"> 
+                            <span>Fiber optic</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="q3" value="d"> 
+                            <span>Serial</span>
+                        </label>
+                    </div>
+                    <p style="margin-top: 1rem; color: #0066cc; font-weight: 600;">✓ Correct Answer: B</p>
+                </div>
+
+                <div class="quiz-question">
+                    <h4>4. Can a switch connect two different networks?</h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option">
+                            <input type="radio" name="q4" value="a"> 
+                            <span>Yes, switches can connect any networks</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="q4" value="b"> 
+                            <span>No, only routers can connect different networks</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="q4" value="c"> 
+                            <span>Yes, if they are the same subnet</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="q4" value="d"> 
+                            <span>No, switches can only work with hubs</span>
+                        </label>
+                    </div>
+                    <p style="margin-top: 1rem; color: #0066cc; font-weight: 600;">✓ Correct Answer: B</p>
+                </div>
+
+                <div class="quiz-question">
+                    <h4>5. What is the maximum hop count in RIP?</h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option">
+                            <input type="radio" name="q5" value="a"> 
+                            <span>8</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="q5" value="b"> 
+                            <span>15</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="q5" value="c"> 
+                            <span>30</span>
+                        </label>
+                        <label class="quiz-option">
+                            <input type="radio" name="q5" value="d"> 
+                            <span>Unlimited</span>
+                        </label>
+                    </div>
+                    <p style="margin-top: 1rem; color: #0066cc; font-weight: 600;">✓ Correct Answer: B</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Completion Certificate -->
+        <section style="text-align: center; margin-bottom: 4rem;">
+            <div class="section-header">
+                <h2>You're Ready!</h2>
+                <p>Complete the labs and become a networking master</p>
+            </div>
+
+            <div class="certificate">
+                <div class="certificate-title">🏆 Cisco Packet Tracer Practical Academy</div>
+                <div class="certificate-text">
+                    Upon completion of all practical labs and assessments, you will have mastered:<br>
+                    <br>
+                    ✓ Network switching and MAC learning<br>
+                    ✓ Router configuration and static routing<br>
+                    ✓ Dynamic routing with RIP<br>
+                    ✓ DHCP automatic configuration<br>
+                    ✓ DNS domain resolution<br>
+                    ✓ Web server communication<br>
+                    ✓ Complete Internet workflows<br>
+                    <br>
+                    This knowledge is essential for CCNA certification and real-world networking roles.
+                </div>
+                <button class="btn btn-primary" onclick="alert('Congratulations on completing the Cisco Packet Tracer Practical Academy! 🎉');">Claim Your Completion</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2024 Cisco Packet Tracer Practical Academy | Educational Resource for Networking Students</p>
+        <p style="margin-top: 1rem; font-size: 0.85rem;">Cisco, Packet Tracer, and CCNA are trademarks of Cisco Systems, Inc.</p>
+    </footer>
+
+    <script>
+        // Smooth topology animation
+        function animateTopology() {
+            const canvas = document.getElementById('topologyCanvas');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            
+            let animationTime = 0;
+
+            function drawTopology() {
+                ctx.clearRect(0, 0, width, height);
+                
+                // Draw simple network nodes
+                const nodes = [
+                    { x: width * 0.2, y: height * 0.5, label: 'PC', color: '#0066cc' },
+                    { x: width * 0.5, y: height * 0.5, label: 'Switch', color: '#00a8ff' },
+                    { x: width * 0.8, y: height * 0.5, label: 'Router', color: '#ff6600' }
+                ];
+
+                // Draw connections
+                ctx.strokeStyle = 'rgba(0, 102, 204, 0.3)';
+                ctx.lineWidth = 2;
+                for (let i = 0; i < nodes.length - 1; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(nodes[i].x, nodes[i].y);
+                    ctx.lineTo(nodes[i + 1].x, nodes[i + 1].y);
+                    ctx.stroke();
+                }
+
+                // Draw nodes
+                nodes.forEach(node => {
+                    ctx.fillStyle = node.color;
+                    ctx.beginPath();
+                    ctx.arc(node.x, node.y, 20, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#fff';
+                    ctx.font = 'bold 12px Poppins';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(node.label.substring(0, 2), node.x, node.y - 35);
+                });
+
+                // Animate packet
+                const packetX = nodes[0].x + (nodes[2].x - nodes[0].x) * (Math.sin(animationTime) * 0.5 + 0.5);
+                const packetY = nodes[0].y - 10;
+
+                ctx.fillStyle = '#00ff88';
+                ctx.beginPath();
+                ctx.arc(packetX, packetY, 6, 0, Math.PI * 2);
+                ctx.fill();
+
+                animationTime += 0.02;
+                if (animationTime > Math.PI) animationTime = 0;
+
+                requestAnimationFrame(drawTopology);
+            }
+
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            drawTopology();
+        }
+
+        // Initialize animation when page loads
+        window.addEventListener('load', animateTopology);
+
+        // Tab switching functionality
+        function switchTab(tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-btn');
+
+            contents.forEach(content => content.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabName)?.classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
